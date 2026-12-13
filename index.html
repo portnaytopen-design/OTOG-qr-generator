@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTOG QR Code Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>OTOG QR Code Generator</h1>
+  <div id="authArea"></div>
+</header>
+
+<main>
+  <div class="layout">
+    <section class="panel" aria-label="Settings">
+      <div class="field">
+        <label for="label">Name (for your saved list)</label>
+        <input type="text" id="label" maxlength="100" placeholder="e.g. School website">
+      </div>
+      <div class="field">
+        <label for="text">Text or link</label>
+        <textarea id="text" placeholder="https://example.com"></textarea>
+      </div>
+      <div class="row field">
+        <div><label for="size">Size</label>
+          <select id="size">
+            <option value="200">Small (200 px)</option>
+            <option value="300" selected>Medium (300 px)</option>
+            <option value="400">Large (400 px)</option>
+            <option value="600">Extra large (600 px)</option>
+          </select></div>
+        <div><label for="level">Error correction</label>
+          <select id="level">
+            <option value="L">Low (7%)</option>
+            <option value="M" selected>Medium (15%)</option>
+            <option value="Q">Quartile (25%)</option>
+            <option value="H">High (30%)</option>
+          </select></div>
+      </div>
+      <div class="row field">
+        <div><label for="fg">QR color</label><input type="color" id="fg" value="#000000"></div>
+        <div><label for="bg">Background</label><input type="color" id="bg" value="#ffffff"></div>
+      </div>
+    </section>
+
+    <section class="panel preview" aria-label="Preview" aria-live="polite">
+      <p class="empty" id="empty">Your QR code will appear here.</p>
+      <div id="qrFrame" hidden><div id="qrcode"></div></div>
+      <div class="actions">
+        <button class="primary" id="save" disabled>Save to my account</button>
+        <button class="secondary" id="download" disabled>Download PNG</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </section>
+  </div>
+
+  <section class="panel saved" aria-label="Saved QR codes">
+    <h2>My saved QR codes</h2>
+    <p class="empty" id="savedEmpty">Log in to save and reload your QR codes.</p>
+    <ul id="savedList"></ul>
+  </section>
+</main>
+
+<dialog id="authDialog">
+  <form id="authForm" method="dialog">
+    <h2 id="authTitle">Log in</h2>
+    <div class="field" id="nameField"><label for="aName">Username</label><input id="aName" autocomplete="username"></div>
+    <div class="field"><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password" minlength="8" required></div>
+    <p class="msg" id="authMsg" role="alert"></p>
+    <div class="actions">
+      <button class="primary" type="submit" id="authSubmit">Log in</button>
+      <button class="secondary" type="button" id="authCancel">Cancel</button>
+    </div>
+    <p class="switch"><button class="link" type="button" id="authSwitch">No account? Register</button></p>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
